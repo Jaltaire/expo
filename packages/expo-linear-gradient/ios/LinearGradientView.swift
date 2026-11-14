@@ -23,14 +23,12 @@ final class LinearGradientView: ExpoView {
   #if !os(macOS)
   override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
     super.traitCollectionDidChange(previousTraitCollection)
-    if gradientLayer.drawsDifferently(from: previousTraitCollection, to: traitCollection) {
-      layer.setNeedsDisplay()
-    }
+    gradientLayer.applyColors()
   }
   #else
   override func viewDidChangeEffectiveAppearance() {
     super.viewDidChangeEffectiveAppearance()
-    layer?.setNeedsDisplay()
+    gradientLayer.applyColors()
   }
   #endif
 }
