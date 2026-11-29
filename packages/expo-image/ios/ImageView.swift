@@ -174,6 +174,9 @@ public final class ImageView: ExpoView {
       }
     }
     guard let source = bestSource else {
+      if sources == nil && sourceImage != nil {
+        sdImageView.contentMode = contentFit.toContentMode()
+      }
       displayPlaceholderIfNecessary()
       return
     }
