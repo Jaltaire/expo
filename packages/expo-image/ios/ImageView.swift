@@ -174,8 +174,8 @@ public final class ImageView: ExpoView {
       }
     }
     guard let source = bestSource else {
-      if sources == nil && sourceImage != nil {
-        sdImageView.contentMode = contentFit.toContentMode()
+      if sources == nil, let sourceImage {
+        applyImageRefPresentation(sourceImage)
       }
       displayPlaceholderIfNecessary()
       return
@@ -622,6 +622,15 @@ public final class ImageView: ExpoView {
       }
     } else {
       setImage(image, contentFit: contentFit, isPlaceholder: false)
+    }
+  }
+
+  private func applyImageRefPresentation(_ image: UIImage) {
+    sdImageView.contentMode = contentFit.toContentMode()
+    sdImageView.tintColor = imageTintColor
+    let renderingMode = imageTintColor == nil ? image.renderingMode : .alwaysTemplate
+    if sdImageView.image?.renderingMode != renderingMode {
+      sdImageView.image = imageTintColor == nil ? image : image.withRenderingMode(.alwaysTemplate)
     }
   }
 
