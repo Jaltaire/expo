@@ -22,6 +22,7 @@ exports[`passes radius styles to the native blur view 1`] = `
   <ViewManagerAdapter_ExpoBlur
     blurMethod="none"
     blurReductionFactor={4}
+    downscaleSnapshot={false}
     intensity={80}
     style={
       [
@@ -60,6 +61,7 @@ exports[`renders a native blur view 1`] = `
   <ViewManagerAdapter_ExpoBlur
     blurMethod="none"
     blurReductionFactor={4}
+    downscaleSnapshot={false}
     intensity={0.65}
     style={
       {

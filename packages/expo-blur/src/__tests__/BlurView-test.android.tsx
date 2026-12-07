@@ -30,3 +30,30 @@ it(`passes radius styles to the native blur view`, async () => {
   expect(view).toBeDefined();
   expect(screen.toJSON()).toMatchSnapshot();
 });
+
+function nativeBlurViewProps(node: ReturnType<typeof screen.toJSON>): Record<string, unknown> {
+  const nodes = Array.isArray(node) ? node : node ? [node] : [];
+  for (const child of nodes) {
+    if (typeof child === 'string') {
+      continue;
+    }
+    if (child.props && 'blurReductionFactor' in child.props) {
+      return child.props;
+    }
+    const found = nativeBlurViewProps(child.children as ReturnType<typeof screen.toJSON>);
+    if (Object.keys(found).length > 0) {
+      return found;
+    }
+  }
+  return {};
+}
+
+it(`keeps downscaleSnapshot off on the native blur view by default`, async () => {
+  await render(<BlurView tint="light" intensity={80} />);
+  expect(nativeBlurViewProps(screen.toJSON()).downscaleSnapshot).toBe(false);
+});
+
+it(`passes downscaleSnapshot to the native blur view`, async () => {
+  await render(<BlurView tint="light" intensity={80} downscaleSnapshot />);
+  expect(nativeBlurViewProps(screen.toJSON()).downscaleSnapshot).toBe(true);
+});

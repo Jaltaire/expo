@@ -100,6 +100,7 @@ export default class BlurView extends React.Component<BlurViewProps, BlurViewSta
       tint = 'default',
       intensity = 50,
       blurReductionFactor = 4,
+      downscaleSnapshot = false,
       style,
       children,
       ...props
@@ -122,6 +123,7 @@ export default class BlurView extends React.Component<BlurViewProps, BlurViewSta
           tint={tint}
           intensity={intensity}
           blurReductionFactor={blurReductionFactor}
+          downscaleSnapshot={downscaleSnapshot}
           blurMethod={this._getBlurMethod()}
           style={nativeBlurViewStyle}
         />

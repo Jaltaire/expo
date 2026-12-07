@@ -57,6 +57,19 @@ export type BlurViewProps = {
   blurReductionFactor?: number;
 
   /**
+   * Whether to downscale the content behind the view before blurring it on Android 12 and later,
+   * as the `dimezisBlurView` method always does on older versions of Android. The blur radius is
+   * adjusted so the blur keeps the same strength.
+   *
+   * Blurring fewer pixels makes each frame cheaper, which helps when the content behind the view
+   * changes on every frame. The trade-off is precision: fine detail that moves behind the view can
+   * shimmer, because it is sampled on a coarser grid.
+   * @default false
+   * @platform android
+   */
+  downscaleSnapshot?: boolean;
+
+  /**
    * @hidden
    * @deprecated Use `blurMethod` instead.
    * @default 'none'

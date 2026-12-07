@@ -29,6 +29,7 @@ private enum class BlurViewConfiguration {
 class ExpoBlurView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
   private var blurMethod: BlurMethod = BlurMethod.NONE
   private var blurReduction = 4f
+  private var downscaleSnapshot = false
   private var blurRadius = 50f
   internal var tint: TintStyle = TintStyle.DEFAULT
   private var blurConfiguration = BlurViewConfiguration.NONE
@@ -137,6 +138,11 @@ class ExpoBlurView(context: Context, appContext: AppContext) : ExpoView(context,
     setBlurRadius(blurRadius)
   }
 
+  fun setDownscaleSnapshot(enabled: Boolean) {
+    downscaleSnapshot = enabled
+    blurView.setDownscaleSnapshot(enabled)
+  }
+
   fun applyBlurReduction(reductionFactor: Float) {
     blurReduction = reductionFactor
     setBlurRadius(blurRadius)
@@ -207,6 +213,7 @@ class ExpoBlurView(context: Context, appContext: AppContext) : ExpoView(context,
     blurView.setupWith(dimezisBlurTarget)
       .setFrameClearDrawable(decorView.background)
       .setBlurRadius(blurRadius / blurReduction)
+      .setDownscaleSnapshot(downscaleSnapshot)
 
     blurConfiguration = BlurViewConfiguration.DIMEZIS
   }

@@ -28,6 +28,10 @@ class BlurModule : Module() {
         view.applyBlurReduction(blurReductionFactor)
       }
 
+      Prop("downscaleSnapshot") { view: ExpoBlurView, downscaleSnapshot: Boolean ->
+        view.setDownscaleSnapshot(downscaleSnapshot)
+      }
+
       Prop("borderRadii") { view: ExpoBlurView, borderRadii: FloatArray? ->
         view.setBorderRadii(borderRadii ?: FloatArray(8))
       }
